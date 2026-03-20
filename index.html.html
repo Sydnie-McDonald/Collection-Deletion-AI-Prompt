@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collection Deletion AI Prompt™ — @SydBuildsWealth</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #5C1E4A;
+    --plum-dark: #3D1232;
+    --plum-mid: #7B2D63;
+    --gold: #C9A96E;
+    --gold-light: #E8C98A;
+    --cream: #F5F0E8;
+    --cream-dark: #EDE6D6;
+    --white: #FDFCFA;
+    --text: #1A0F16;
+    --text-muted: #6B4E5E;
+    --purple-accent: #7B3FA0;
+    --green-check: #2D7A4F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* HERO */
+  .hero {
+    padding: 48px 0 32px;
+    text-align: center;
+    animation: fadeUp .8s ease both;
+  }
+
+  .logo-mark {
+    width: 52px; height: 52px;
+    background: var(--plum);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'DM Serif Display', serif;
+    color: var(--gold-light);
+    font-size: 18px;
+    letter-spacing: -1px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--plum);
+    color: var(--gold-light);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+  }
+
+  .hero-badge::before {
+    content: '★';
+    font-size: 9px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 8vw, 58px);
+    line-height: 1.05;
+    color: var(--plum-dark);
+    margin-bottom: 8px;
+    letter-spacing: -.5px;
+  }
+
+  h1 .tm {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    vertical-align: super;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .hero-sub {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--purple-accent);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 18px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto 28px;
+  }
+
+  /* MAIN CTA */
+  .cta-primary {
+    display: block;
+    background: var(--plum);
+    color: var(--gold-light);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: .04em;
+    text-decoration: none;
+    padding: 18px 32px;
+    border-radius: 4px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 4px 4px 0 var(--plum-dark);
+    margin-bottom: 10px;
+    animation: fadeUp .8s .2s ease both;
+  }
+
+  .cta-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--plum-dark);
+  }
+
+  .cta-price {
+    background: var(--gold);
+    color: var(--plum-dark);
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-left: 10px;
+  }
+
+  .cta-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  /* WORKS WITH */
+  .works-with {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+    animation: fadeUp .8s .3s ease both;
+  }
+
+  .works-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .ai-pill {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cream-dark), transparent);
+  }
+
+  .divider-text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* INCLUDES SECTION */
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--plum-dark);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  /* INCLUDES CARDS */
+  .includes-grid {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 32px;
+    animation: fadeUp .8s .4s ease both;
+  }
+
+  .include-item {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: transform .15s, box-shadow .15s;
+  }
+
+  .include-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(92,30,74,.08);
+  }
+
+  .include-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    background: var(--plum);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .include-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--plum-dark);
+    margin-bottom: 3px;
+  }
+
+  .include-desc {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .bonus-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--plum-dark);
+    font-family: 'Syne', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    background: var(--plum-dark);
+    border-radius: 14px;
+    padding: 28px 24px;
+    margin-bottom: 32px;
+    animation: fadeUp .8s .5s ease both;
+  }
+
+  .timeline .section-label { color: var(--gold); }
+  .timeline .section-title { color: var(--cream); font-size: 22px; margin-bottom: 20px; }
+
+  .timeline-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .tl-step {
+    display: flex;
+    gap: 16px;
+    position: relative;
+  }
+
+  .tl-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 32px;
+    bottom: -8px;
+    width: 1px;
+    background: rgba(201,169,110,.25);
+  }
+
+  .tl-dot {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--plum-dark);
+    margin-top: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tl-content {
+    padding-bottom: 20px;
+  }
+
+  .tl-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 3px;
+  }
+
+  .tl-desc {
+    font-size: 12px;
+    line-height: 1.55;
+    color: rgba(245,240,232,.65);
+  }
+
+  /* REPORT SECTION */
+  .report-section {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    animation: fadeUp .8s .5s ease both;
+  }
+
+  .cta-secondary {
+    display: block;
+    background: transparent;
+    color: var(--plum);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 4px;
+    text-align: center;
+    border: 2px solid var(--plum);
+    transition: all .15s;
+    margin-top: 14px;
+  }
+
+  .cta-secondary:hover {
+    background: var(--plum);
+    color: var(--gold-light);
+  }
+
+  /* RESULTS BANNER */
+  .results-banner {
+    background: linear-gradient(135deg, var(--plum) 0%, var(--plum-mid) 100%);
+    border-radius: 14px;
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 24px;
+    animation: fadeUp .8s .6s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .results-banner::before {
+    content: '700';
+    font-family: 'DM Serif Display', serif;
+    font-size: 180px;
+    color: rgba(255,255,255,.04);
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .results-stat {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .results-label {
+    font-size: 13px;
+    color: rgba(245,240,232,.7);
+    margin-bottom: 20px;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .results-card {
+    background: rgba(255,255,255,.08);
+    border-radius: 10px;
+    padding: 14px 10px;
+  }
+
+  .results-card-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .results-card-label {
+    font-size: 11px;
+    color: rgba(245,240,232,.6);
+    line-height: 1.4;
+  }
+
+  /* ABOUT */
+  .about-section {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    animation: fadeUp .8s .65s ease both;
+  }
+
+  .about-avatar {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    border-radius: 50%;
+    background: var(--plum);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+    border: 3px solid var(--gold);
+  }
+
+  .about-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--plum-dark);
+    margin-bottom: 2px;
+  }
+
+  .about-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--purple-accent);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 10px;
+  }
+
+  .about-body {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  /* FINAL CTA BLOCK */
+  .final-cta {
+    text-align: center;
+    padding: 32px 0 0;
+    animation: fadeUp .8s .7s ease both;
+  }
+
+  .final-cta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--plum-dark);
+    margin-bottom: 8px;
+  }
+
+  .final-cta p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.65;
+  }
+
+  .handle {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .disclaimer {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.6;
+    opacity: .7;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .about-section { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-mark">SM</div>
+    <div class="hero-badge">New Digital Product Drop</div>
+    <h1>Collection Deletion<br>AI Prompt<span class="tm">™</span></h1>
+    <div class="hero-sub">Metro 2 · FCRA · CFPB · BBB Methods Included</div>
+    <p class="hero-desc">
+      The exact AI prompt that generates a Metro 2 & FCRA-compliant dispute letter in minutes — so you can finally get that collection off your report and join the 700 Club.
+    </p>
+  </div>
+
+  <!-- PRIMARY CTA -->
+  <a class="cta-primary" href="https://sydniemcdonald.gumroad.com/l/collections" target="_blank">
+    GET INSTANT ACCESS <span class="cta-price">$27</span>
+  </a>
+  <p class="cta-note">Instant download · Works with ChatGPT, Claude, Copilot & Gemini · No tech skills needed</p>
+
+  <!-- WORKS WITH -->
+  <div class="works-with">
+    <div class="works-label">Works with any AI platform</div>
+    <span class="ai-pill">ChatGPT</span>
+    <span class="ai-pill">Claude</span>
+    <span class="ai-pill">Copilot</span>
+    <span class="ai-pill">Gemini</span>
+    <span class="ai-pill">Any AI ✓</span>
+  </div>
+
+  <!-- INCLUDES -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">What's inside</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <span class="section-label">Everything You Get</span>
+  <div class="section-title">Built to get results,<br>not just look good.</div>
+
+  <div class="includes-grid">
+    <div class="include-item">
+      <div class="include-icon">🤖</div>
+      <div>
+        <div class="include-title">The Collection Deletion AI Prompt™</div>
+        <div class="include-desc">Engineered to generate a Metro 2-compliant, FCRA-aligned dispute letter using any AI platform. Paste it in — the AI does the writing.</div>
+      </div>
+    </div>
+
+    <div class="include-item">
+      <div class="include-icon">📬</div>
+      <div>
+        <div class="include-title">Certified Mail Instructions</div>
+        <div class="include-desc">Exactly where to send it, how to send it, and what to keep. Mailing incorrectly = no legal protection. This step matters.</div>
+      </div>
+    </div>
+
+    <div class="include-item">
+      <div class="include-icon">⚡</div>
+      <div>
+        <div class="include-title">CFPB Escalation Method</div>
+        <div class="include-desc">File a federal complaint that companies are legally required to respond to. Some consumers see results in as little as 14 days.</div>
+      </div>
+    </div>
+
+    <div class="include-item">
+      <div class="include-icon">🛡️</div>
+      <div>
+        <div class="include-title">BBB Complaint Method</div>
+        <div class="include-desc">Creates a public accountability trail. Use alongside the CFPB method for maximum pressure on the collector.</div>
+      </div>
+    </div>
+
+    <div class="include-item">
+      <div class="include-icon">📊</div>
+      <div>
+        <div class="include-title">3-Bureau Report Pull Guide</div>
+        <div class="include-desc">Step-by-step instructions + your link to pull all 3 bureaus. Upload your reports to the AI for the most accurate, personalized dispute letter.</div>
+      </div>
+    </div>
+
+    <div class="include-item">
+      <div class="include-icon">🚫</div>
+      <div>
+        <div class="include-title">Cease & Desist Prompt <span class="bonus-badge">Bonus</span></div>
+        <div class="include-desc">Stop third-party collectors from calling. An AI-generated C&D letter referencing FDCPA Section 805(c) — ready to send.</div>
+      </div>
+    </div>
+
+    <div class="include-item">
+      <div class="include-icon">👁️</div>
+      <div>
+        <div class="include-title">1:1 Report Review Option <span class="bonus-badge">Bonus</span></div>
+        <div class="include-desc">Inside the guide: instructions to share credit report access with Sydnie directly for a personalized review of your errors and a custom action plan.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PULL YOUR REPORT CTA -->
+  <div class="report-section">
+    <span class="section-label">Step 1 — Pull Your Reports</span>
+    <div class="section-title" style="font-size:20px;margin-bottom:8px;">Best results start with all 3 bureaus.</div>
+    <p style="font-size:13px;line-height:1.65;color:var(--text-muted);">
+      Upload your Equifax, Experian, and TransUnion reports to the AI before running the prompt. Collections often report differently across bureaus — you may be able to dispute on all three. Pull your secure reports here:
+    </p>
+    <a class="cta-secondary" href="https://www.identityiq.com/sc-securepreferred.aspx?offercode=431295A3" target="_blank">
+      → Pull Your 3-Bureau Credit Reports
+    </a>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:8px;text-align:center;">Affiliate link · Secure · All 3 bureaus · Recommended before using the prompt</p>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+    <span class="section-label">How It Works</span>
+    <div class="section-title">From purchase to letter<br>in under an hour.</div>
+    <div class="timeline-steps">
+      <div class="tl-step">
+        <div class="tl-dot">1</div>
+        <div class="tl-content">
+          <div class="tl-title">Pull your 3-bureau credit reports</div>
+          <div class="tl-desc">Use the link inside the guide. Download all 3 as PDFs.</div>
+        </div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">2</div>
+        <div class="tl-content">
+          <div class="tl-title">Open any AI & upload your reports</div>
+          <div class="tl-desc">ChatGPT, Claude, Copilot — whichever you already use.</div>
+        </div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">3</div>
+        <div class="tl-content">
+          <div class="tl-title">Paste in the Collection Deletion Prompt™</div>
+          <div class="tl-desc">The AI reads your reports and generates your dispute letter.</div>
+        </div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">4</div>
+        <div class="tl-content">
+          <div class="tl-title">Mail it correctly — certified mail only</div>
+          <div class="tl-desc">Follow the exact mailing instructions included. This protects your legal rights.</div>
+        </div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">5</div>
+        <div class="tl-content">
+          <div class="tl-title">Escalate with CFPB + BBB if needed</div>
+          <div class="tl-desc">Full filing instructions included. Federal complaints = 14-day pressure on collectors.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-banner">
+    <div class="results-stat">700+</div>
+    <div class="results-label">The Credit Club You're Joining This Year</div>
+    <div style="font-size:13px;color:rgba(245,240,232,.7);line-height:1.6;max-width:400px;margin:0 auto;">
+      The FCRA gives you legal rights. Metro 2 gives you the standard to hold them to. The CFPB gives you federal backup. This prompt puts all three to work for you.
+    </div>
+    <div class="results-grid">
+      <div class="results-card">
+        <span class="results-card-num">14</span>
+        <span class="results-card-label">Days for CFPB escalation responses</span>
+      </div>
+      <div class="results-card">
+        <span class="results-card-num">30</span>
+        <span class="results-card-label">Day FCRA investigation window</span>
+      </div>
+      <div class="results-card">
+        <span class="results-card-num">3</span>
+        <span class="results-card-label">Bureaus you can dispute simultaneously</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about-section">
+    <div class="about-avatar">SM</div>
+    <div>
+      <div class="about-name">Sydnie McDonald</div>
+      <div class="about-title">Financial Specialist · Credit & Funding Strategist · Founder, McDonald Consulting LLC</div>
+      <div class="about-body">
+        I went viral talking about debt collectors because this information is real — and most people have never been taught it. This prompt gives you the same tools I use with clients so you can take action today, without paying a repair company thousands.
+        <br><br>
+        Don't let a collection account keep you out of the 700 Club.
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta">
+    <h2>Ready to get that<br>collection removed?</h2>
+    <p>Stop guessing. Stop waiting. You have rights — now you have the tool to use them.</p>
+    <a class="cta-primary" href="https://sydniemcdonald.gumroad.com/l/collections" target="_blank">
+      GET THE COLLECTION DELETION AI PROMPT™ <span class="cta-price">$27</span>
+    </a>
+    <p class="cta-note">Instant download · Digital product · No refunds on digital goods</p>
+  </div>
+
+  <div class="handle">@SYDBUILDSWEALTH · MCDONALD CONSULTING LLC</div>
+  <div class="disclaimer">
+    This product provides AI-generated dispute letter prompts for educational and consumer advocacy purposes. Results vary based on individual credit situations, account age, and bureau responses. This is not legal advice. McDonald Consulting LLC is not a law firm. Always consult a licensed attorney for legal counsel. Individual results are not guaranteed.
+  </div>
+
+</div>
+</body>
+</html>
